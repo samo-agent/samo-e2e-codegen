@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samo Todo Demo</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #222;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 28px;
+  }
+  h1 {
+    margin: 0 0 20px 0;
+    font-size: 22px;
+    text-align: center;
+    color: #1a1a1a;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  input[type="text"] {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #d0d4da;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input[type="text"]:focus {
+    border-color: #4a7dff;
+  }
+  button {
+    padding: 10px 16px;
+    background: #4a7dff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  button:hover {
+    background: #3a6ae8;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border: 1px solid #eef0f4;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    background: #fafbfc;
+    font-size: 14px;
+  }
+  li .text { flex: 1; word-break: break-word; }
+  li button {
+    background: transparent;
+    color: #888;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  li button:hover {
+    background: #f0f0f0;
+    color: #333;
+  }
+  .empty {
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+    padding: 16px;
+  }
+  footer {
+    margin-top: 16px;
+    font-size: 11px;
+    color: #6b7280;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Samo Todo Demo</h1>
+    <div class="row">
+      <input type="text" id="todo-input" placeholder="What needs to be done?" autocomplete="off">
+      <button id="add-btn">Add</button>
+    </div>
+    <ul id="todo-list"></ul>
+    <div class="empty" id="empty-msg">No items yet — add your first todo.</div>
+  </div>
+  <footer>Built 2026-05-13</footer>
+<script>
+(function () {
+  var input = document.getElementById('todo-input');
+  var addBtn = document.getElementById('add-btn');
+  var list = document.getElementById('todo-list');
+  var emptyMsg = document.getElementById('empty-msg');
+  var items = [];
+
+  function render() {
+    list.innerHTML = '';
+    if (items.length === 0) {
+      emptyMsg.style.display = 'block';
+      return;
+    }
+    emptyMsg.style.display = 'none';
+    items.forEach(function (text, idx) {
+      var li = document.createElement('li');
+      var span = document.createElement('span');
+      span.className = 'text';
+      span.textContent = text;
+      var del = document.createElement('button');
+      del.textContent = 'Remove';
+      del.addEventListener('click', function () {
+        items.splice(idx, 1);
+        render();
+      });
+      li.appendChild(span);
+      li.appendChild(del);
+      list.appendChild(li);
+    });
+  }
+
+  function add() {
+    var v = input.value.trim();
+    if (!v) return;
+    items.push(v);
+    input.value = '';
+    input.focus();
+    render();
+  }
+
+  addBtn.addEventListener('click', add);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') add();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
